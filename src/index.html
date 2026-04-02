@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Examen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>&#10013; Examen</h1>
+      <div class="header-stats">
+        <span id="stats-mortal" class="stat-badge mortal-badge">0 Mortal</span>
+        <span id="stats-venial" class="stat-badge venial-badge">0 Venial</span>
+        <span id="stats-confessed" class="stat-badge confessed-badge">0 Confessed</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-expand-all" class="btn btn-secondary" title="Expand All">&#9660; Expand All</button>
+        <button id="btn-collapse-all" class="btn btn-secondary" title="Collapse All">&#9650; Collapse All</button>
+        <button id="btn-confession-script" class="btn btn-primary">&#10013; Generate Confession Script</button>
+        <div id="google-auth-section">
+          <button id="btn-google-signin" class="btn btn-google">Sign in with Google</button>
+          <div id="google-signed-in" class="google-signed-in hidden">
+            <span id="google-email" class="google-email"></span>
+            <span id="sync-status" class="sync-indicator" title="Synced to Google Drive">&#9679;</span>
+            <button id="btn-google-signout" class="btn btn-signout">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="begin-examen-bar">
+    <button id="btn-begin-examen" class="btn btn-examen">&#10013; Begin Examen</button>
+  </div>
+
+  <main id="commandments-container">
+  </main>
+
+  <!-- Examen Flow Overlay -->
+  <div id="examen-overlay" class="examen-overlay hidden">
+    <div class="examen-container">
+      <div class="examen-header">
+        <span class="examen-header-title">&#10013; Examen</span>
+        <button id="btn-exit-examen" class="btn-close">&times;</button>
+      </div>
+      <div id="examen-content" class="examen-body">
+      </div>
+    </div>
+  </div>
+
+  <!-- Confession Script Modal -->
+  <div id="script-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>&#10013; Confession Script</h2>
+        <button id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="last-confession-section">
+          <label for="last-confession-date">Date of last confession:</label>
+          <input type="date" id="last-confession-date">
+        </div>
+        <div id="script-output" class="script-text"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-copy-script" class="btn btn-secondary">Copy to Clipboard</button>
+        <button id="btn-mark-confessed" class="btn btn-confirm">Mark All as Confessed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="reset-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h2>Start Fresh</h2>
+        <button id="btn-close-reset" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>This will clear all tracked sins and start a new examination. Previously confessed items will also be removed. Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-reset" class="btn btn-secondary">Cancel</button>
+        <button id="btn-confirm-reset" class="btn btn-danger">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference Popup -->
+  <div id="ref-popup" class="ref-popup hidden">
+    <div class="ref-popup-header">
+      <span id="ref-popup-title"></span>
+      <button id="btn-close-ref" class="btn-close">&times;</button>
+    </div>
+    <div id="ref-popup-body" class="ref-popup-body">
+      <div class="ref-loading">Loading...</div>
+    </div>
+  </div>
+  <div id="ref-overlay" class="ref-overlay hidden"></div>
+
+  <footer>
+    <button id="btn-reset" class="btn btn-danger-outline">Reset All &amp; Start Fresh</button>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

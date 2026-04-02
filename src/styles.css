@@ -1,0 +1,1269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --parchment: #f5f0e1;
+  --parchment-dark: #e8dcc8;
+  --ink: #2c1810;
+  --ink-light: #5a3a28;
+  --mortal-red: #8b1a1a;
+  --mortal-bg: #f8e0e0;
+  --venial-amber: #8b6914;
+  --venial-bg: #fdf3d7;
+  --confessed-green: #2d6a30;
+  --confessed-bg: #d4edda;
+  --gold: #b8860b;
+  --gold-light: #daa520;
+  --border: #c4b59a;
+  --shadow: rgba(44, 24, 16, 0.15);
+  --header-bg: #3b1f12;
+  --header-text: #f5f0e1;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-color: var(--parchment);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: linear-gradient(135deg, var(--header-bg), #5a2d1a);
+  color: var(--header-text);
+  padding: 16px 24px;
+  padding-top: calc(16px + var(--safe-area-top, 0px));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+.header-content {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.header-stats {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Google Auth */
+#google-auth-section {
+  display: flex;
+  align-items: center;
+}
+
+.btn-google {
+  background: #fff;
+  color: #333;
+  border: 1px solid rgba(255,255,255,0.4);
+  font-weight: 500;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-google:hover {
+  background: #f0f0f0;
+}
+
+.btn-google:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.google-signed-in {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.google-email {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.8);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.sync-indicator {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.3s;
+}
+
+.sync-indicator.synced {
+  color: #4caf50;
+}
+
+.sync-indicator.syncing {
+  color: #ffc107;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.btn-signout {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.8);
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.btn-signout:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.stat-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+}
+
+.mortal-badge {
+  background: var(--mortal-red);
+  color: #fff;
+}
+
+.venial-badge {
+  background: var(--venial-amber);
+  color: #fff;
+}
+
+.confessed-badge {
+  background: var(--confessed-green);
+  color: #fff;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.15);
+  color: var(--header-text);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.btn-confirm {
+  background: var(--confessed-green);
+  color: #fff;
+}
+
+.btn-confirm:hover {
+  background: #3a8a3d;
+}
+
+.btn-danger {
+  background: var(--mortal-red);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #a52020;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--mortal-red);
+  border: 1px solid var(--mortal-red);
+}
+
+.btn-danger-outline:hover {
+  background: var(--mortal-bg);
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--ink-light);
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* Main content */
+main {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+  flex: 1;
+}
+
+/* Commandment sections */
+.commandment-section {
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 4px var(--shadow);
+  overflow: hidden;
+}
+
+.commandment-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--parchment-dark), var(--parchment));
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.commandment-header:hover {
+  background: linear-gradient(to right, #ddd0b8, var(--parchment-dark));
+}
+
+.commandment-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--header-bg);
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.commandment-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.commandment-subtitle {
+  font-weight: normal;
+  font-style: italic;
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  margin-left: 6px;
+}
+
+.commandment-toggle {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  transition: transform 0.3s;
+  margin-left: 8px;
+}
+
+.commandment-toggle.open {
+  transform: rotate(180deg);
+}
+
+.commandment-count {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--border);
+  color: var(--ink-light);
+  margin-left: 8px;
+}
+
+.commandment-count.has-sins {
+  background: var(--mortal-red);
+  color: #fff;
+}
+
+.commandment-body {
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.commandment-body.open {
+  max-height: 2000px;
+  padding: 8px 0;
+}
+
+/* Sin rows */
+.sin-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 16px;
+  border-bottom: 1px solid #f0ebe0;
+  gap: 10px;
+  transition: background 0.2s;
+}
+
+.sin-row:last-child {
+  border-bottom: none;
+}
+
+.sin-row:hover {
+  background: #faf7f0;
+}
+
+.sin-row.active {
+  background: #fdf8ee;
+}
+
+.sin-row.confessed {
+  background: var(--confessed-bg);
+  opacity: 0.7;
+}
+
+.sin-severity {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.sin-severity.mortal {
+  background: var(--mortal-bg);
+  color: var(--mortal-red);
+}
+
+.sin-severity.venial {
+  background: var(--venial-bg);
+  color: var(--venial-amber);
+}
+
+.sin-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sin-name {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.btn-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--parchment);
+  color: var(--ink-light);
+  font-size: 0.6rem;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-weight: bold;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 0;
+  line-height: 1;
+  transition: all 0.15s;
+}
+
+.btn-info:hover {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.sin-description {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.sin-comment-row {
+  margin-top: 6px;
+}
+
+.sin-comment-input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Georgia', serif;
+  font-size: 0.8rem;
+  background: var(--parchment);
+  color: var(--ink);
+  resize: none;
+}
+
+.sin-comment-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.2);
+}
+
+.sin-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.count-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.count-btn {
+  background: var(--parchment);
+  border: none;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.count-btn:hover {
+  background: var(--parchment-dark);
+}
+
+.count-btn:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.count-btn:last-child {
+  border-left: 1px solid var(--border);
+}
+
+.count-display {
+  width: 30px;
+  text-align: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  height: 26px;
+  line-height: 26px;
+}
+
+.count-display.has-count {
+  color: var(--mortal-red);
+}
+
+.btn-confess {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--ink-light);
+  transition: all 0.2s;
+}
+
+.btn-confess:hover {
+  border-color: var(--confessed-green);
+  color: var(--confessed-green);
+}
+
+.btn-confess.is-confessed {
+  background: var(--confessed-green);
+  border-color: var(--confessed-green);
+  color: #fff;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  position: relative;
+  background: var(--parchment);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.modal-small {
+  max-width: 450px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#last-confession-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+#last-confession-section label {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+#last-confession-date {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.85rem;
+  background: #fff;
+}
+
+.script-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+.script-section-header {
+  font-weight: 600;
+  color: var(--header-bg);
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.script-sin-line {
+  padding-left: 16px;
+}
+
+.script-sin-line .mortal-marker {
+  color: var(--mortal-red);
+  font-weight: 600;
+}
+
+.script-sin-line .venial-marker {
+  color: var(--venial-amber);
+  font-weight: 600;
+}
+
+.script-rubric {
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.script-subsection {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.9rem;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+.script-prayer {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink);
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--gold);
+  background: rgba(255,255,255,0.5);
+  border-radius: 0 4px 4px 0;
+}
+
+.script-divider {
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+/* Reference Popup */
+.ref-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 3000;
+}
+
+.ref-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--parchment);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  z-index: 3100;
+}
+
+.ref-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ref-popup-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ref-loading {
+  text-align: center;
+  color: var(--ink-light);
+  font-style: italic;
+  padding: 20px;
+}
+
+.ref-entry {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8dcc8;
+}
+
+.ref-entry:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ref-label {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--header-bg);
+  margin-bottom: 6px;
+}
+
+.ref-translation {
+  font-weight: normal;
+  color: var(--ink-light);
+  font-size: 0.75rem;
+}
+
+.ref-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--gold);
+  background: rgba(255,255,255,0.5);
+  border-radius: 0 4px 4px 0;
+}
+
+.ref-fallback {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+}
+
+.ref-fallback a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.ref-error {
+  color: var(--mortal-red);
+}
+
+/* Footer */
+footer {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 24px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--parchment);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a89878;
+}
+
+/* Begin Examen Button Bar */
+.begin-examen-bar {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
+  text-align: center;
+}
+
+.btn-examen {
+  background: linear-gradient(135deg, var(--header-bg), #5a2d1a);
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  font-family: 'Georgia', serif;
+  padding: 12px 32px;
+  border-radius: 8px;
+  border: 2px solid var(--gold);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn-examen:hover {
+  background: linear-gradient(135deg, #5a2d1a, var(--header-bg));
+  box-shadow: 0 4px 16px var(--shadow);
+  transform: translateY(-1px);
+}
+
+/* Examen Flow Overlay */
+.examen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--parchment);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.examen-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.examen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  padding-top: calc(12px + var(--safe-area-top, 0px));
+  background: linear-gradient(135deg, var(--header-bg), #5a2d1a);
+  color: var(--header-text);
+}
+
+.examen-header-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.examen-header .btn-close {
+  color: var(--header-text);
+  font-size: 1.4rem;
+}
+
+.examen-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.examen-phase-label {
+  text-align: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+/* Prayer Screen */
+.examen-prayer-screen,
+.examen-summary-screen {
+  text-align: center;
+  max-width: 550px;
+  width: 100%;
+}
+
+.examen-prayer-title {
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.examen-prayer-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink);
+  text-align: left;
+  margin: 0 auto 24px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--gold);
+  background: rgba(255,255,255,0.5);
+  border-radius: 0 4px 4px 0;
+  font-style: italic;
+}
+
+.examen-btn-continue {
+  font-size: 1rem;
+  padding: 10px 28px;
+}
+
+/* Question Screen */
+.examen-question-screen {
+  text-align: center;
+  max-width: 550px;
+  width: 100%;
+}
+
+.examen-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.examen-progress-bar {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.examen-progress-text {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.7rem;
+  color: var(--ink-light);
+  margin-bottom: 20px;
+}
+
+.examen-commandment-label {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.examen-commandment-label .commandment-number {
+  width: 24px;
+  height: 24px;
+  font-size: 0.7rem;
+}
+
+.examen-severity-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.examen-question {
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.examen-question-desc {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-bottom: 28px;
+}
+
+.examen-answer-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.examen-btn-yes,
+.examen-btn-no {
+  background: var(--parchment-dark);
+  color: var(--ink);
+  font-size: 1.1rem;
+  padding: 12px 40px;
+  border-radius: 8px;
+  min-width: 120px;
+  border: 1px solid var(--border);
+}
+
+.examen-btn-yes:hover,
+.examen-btn-no:hover {
+  background: var(--border);
+}
+
+.examen-skip {
+  margin-top: 8px;
+}
+
+.examen-btn-skip {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  padding: 4px 12px;
+}
+
+/* Count Screen */
+.examen-count-screen {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.examen-count-prompt {
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.examen-count-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: inline-flex;
+}
+
+.examen-count-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 1.4rem;
+  background: var(--parchment-dark);
+  border: none;
+  cursor: pointer;
+}
+
+.examen-count-btn:hover {
+  background: var(--border);
+}
+
+.examen-count-display {
+  width: 64px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.examen-comment-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Georgia', serif;
+  font-size: 0.85rem;
+  background: #fff;
+  color: var(--ink);
+  margin-bottom: 20px;
+  resize: none;
+}
+
+.examen-comment-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.2);
+}
+
+/* Summary Screen */
+.examen-summary-list {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.examen-summary-item {
+  padding: 6px 0;
+  border-bottom: 1px solid #e8dcc8;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.examen-summary-item:last-child {
+  border-bottom: none;
+}
+
+.examen-summary-empty {
+  color: var(--confessed-green);
+  font-style: italic;
+  padding: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 700px) {
+  header {
+    padding: 10px 12px;
+    position: relative;
+  }
+
+  .header-content {
+    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .header-stats {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  #google-auth-section {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+
+  main {
+    padding: 10px 8px;
+  }
+
+  .commandment-header {
+    padding: 10px 12px;
+  }
+
+  .commandment-title {
+    font-size: 0.85rem;
+  }
+
+  .commandment-subtitle {
+    display: block;
+    font-size: 0.75rem;
+    margin-left: 0;
+    margin-top: 2px;
+  }
+
+  .sin-row {
+    padding: 8px 10px;
+    flex-wrap: wrap;
+  }
+
+  .sin-info {
+    min-width: 0;
+    flex-basis: calc(100% - 80px);
+  }
+
+  .sin-name {
+    font-size: 0.85rem;
+  }
+
+  .sin-description {
+    font-size: 0.7rem;
+  }
+
+  .sin-controls {
+    margin-top: 6px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .ref-popup {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .script-prayer {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+
+  footer {
+    padding: 12px 8px 20px;
+  }
+
+  .begin-examen-bar {
+    padding: 12px 8px 0;
+  }
+
+  .btn-examen {
+    font-size: 0.95rem;
+    padding: 10px 24px;
+  }
+
+  .examen-question {
+    font-size: 1.1rem;
+  }
+
+  .examen-answer-buttons {
+    gap: 12px;
+  }
+
+  .examen-btn-yes,
+  .examen-btn-no {
+    padding: 10px 30px;
+    font-size: 1rem;
+    min-width: 100px;
+  }
+}
