@@ -38,7 +38,7 @@
     <p class="muted">{app.error}</p>
   </main>
 {:else if app.view.name === "exam"}
-  <Exam />
+  <Exam mode={app.view.mode} />
 {:else if app.view.name === "script"}
   {#key app.view.id}<ScriptView id={app.view.id} />{/key}
 {:else}

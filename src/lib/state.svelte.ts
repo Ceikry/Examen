@@ -1,7 +1,7 @@
 import * as api from "./api";
-import type { AppData, Draft, Examination, Settings } from "./api";
+import type { AppData, Draft, ExamMode, Examination, Settings } from "./api";
 
-export type View = { name: "home" } | { name: "exam" } | { name: "script"; id: string };
+export type View = { name: "home" } | { name: "exam"; mode?: ExamMode } | { name: "script"; id: string };
 
 class AppState {
   data = $state<AppData>({

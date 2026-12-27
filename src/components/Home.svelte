@@ -19,7 +19,14 @@
   const overdue = $derived(
     !settings.firstConfession && settings.lastConfession && daysBetween(settings.lastConfession) > 365,
   );
-  const answered = $derived(draft ? Object.keys(draft.answers).length : 0);
+  const progressText = $derived.by(() => {
+    if (!draft) return "";
+    if (draft.mode === "list") {
+      const n = Object.values(draft.answers).filter((a) => a.yes).length;
+      return `List · ${n} marked`;
+    }
+    return `Guided · ${Object.keys(draft.answers).length} answered`;
+  });
 
   function counts(exam: Examination) {
     const grave = exam.items.filter((i) => i.gravity === "grave").length;
@@ -80,14 +87,24 @@
         <Icon name="chevron" />
       </button>
       <div class="row resume">
-        <span class="muted small">Started {formatDateTime(draft.createdAt)} · {answered} answered</span>
+        <span class="muted small">Started {formatDateTime(draft.createdAt)} · {progressText}</span>
         <span class="spacer"></span>
         <button class="btn ghost" onclick={() => (confirmDiscard = true)}>Discard</button>
       </div>
     {:else}
-      <button class="btn block big-btn" onclick={() => app.go({ name: "exam" })}>
-        Begin examination
+      <button class="btn block start-btn" onclick={() => app.go({ name: "exam", mode: "guided" })}>
+        <span class="labels">
+          <span>Guided examination</span>
+          <span class="sub">One question at a time, with prayer</span>
+        </span>
         <Icon name="chevron" />
+      </button>
+      <button class="btn secondary block start-btn" onclick={() => app.go({ name: "exam", mode: "list" })}>
+        <span class="labels">
+          <span>Examine from a list</span>
+          <span class="sub">See every question and tick what applies</span>
+        </span>
+        <Icon name="list" />
       </button>
     {/if}
   </section>
@@ -224,6 +241,27 @@
   .big-btn {
     min-height: 60px;
     font-size: 1.1rem;
+  }
+  .start {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .start-btn {
+    min-height: 68px;
+    justify-content: space-between;
+    text-align: left;
+    padding: 10px 20px;
+  }
+  .labels {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.08rem;
+  }
+  .sub {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
   }
   .resume {
     padding: 4px 4px 0;

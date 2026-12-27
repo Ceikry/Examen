@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
-  import { newId, type Answer, type Draft, type Examination } from "../lib/api";
+  import { newId, type Answer, type Draft, type ExamMode, type Examination } from "../lib/api";
   import { agoText, daysBetween, formatDate } from "../lib/dates";
   import { ACTS_OF_CONTRITION, OPENING_PRAYERS, prayerById, randomPrayer } from "../lib/prayers";
   import { LIFE_STATES, SECTIONS, questionsFor, type Gravity, type Question } from "../lib/questions";
@@ -10,7 +10,10 @@
   import HelpSheet from "./HelpSheet.svelte";
   import Icon from "./Icon.svelte";
   import LastConfessionSheet from "./LastConfessionSheet.svelte";
+  import QuestionList from "./QuestionList.svelte";
   import Sheet from "./Sheet.svelte";
+
+  let { mode: startMode = "guided" }: { mode?: ExamMode } = $props();
 
   function fresh(): Draft {
     return {
@@ -20,7 +23,8 @@
       openingPrayer: randomPrayer(OPENING_PRAYERS, app.data.examinations[0]?.openingPrayer).id,
       actOfContrition: randomPrayer(ACTS_OF_CONTRITION, app.data.examinations[0]?.actOfContrition).id,
       lifeStates: [...app.data.settings.lifeStates],
-      step: "prayer",
+      mode: startMode,
+      step: startMode === "list" ? "list" : "prayer",
       index: 0,
       answers: {},
     };
@@ -30,9 +34,12 @@
   let help = $state<{ question: Question; section: (typeof SECTIONS)[number] } | null>(null);
   let sectionsOpen = $state(false);
   let editingLast = $state(false);
+  let editingStates = $state(false);
   let direction = $state(1);
 
   const settings = $derived(app.data.settings);
+  const mode = $derived<ExamMode>(draft.mode ?? "guided");
+  const reviewStep = $derived<Draft["step"]>(mode === "list" ? "list" : "review");
   const items = $derived(questionsFor(draft.lifeStates));
   const current = $derived(items[Math.min(draft.index, items.length - 1)]);
   const answer = $derived<Answer | undefined>(current && draft.answers[current.question.id]);
@@ -67,7 +74,7 @@
       if (draft.step === "questions") back();
       else if (draft.step === "profile") setStep("prayer");
       else if (draft.step === "review") goTo(items.length - 1);
-      else if (draft.step === "contrition") setStep("review");
+      else if (draft.step === "contrition") setStep(reviewStep);
       else exit();
       return true;
     };
@@ -126,6 +133,15 @@
   function toggleState(id: (typeof LIFE_STATES)[number]["id"], on: boolean) {
     draft.lifeStates = on ? [...draft.lifeStates, id] : draft.lifeStates.filter((s) => s !== id);
   }
+
+  async function saveStates() {
+    editingStates = false;
+    await app.saveSettings({ ...settings, lifeStates: [...draft.lifeStates], profileSet: true });
+  }
+
+  const stateLabels = $derived(
+    LIFE_STATES.filter((s) => draft.lifeStates.includes(s.id)).map((s) => s.label.replace(/^I (am |have |live |employ )/, "")),
+  );
 
   function hintFor(q: Question): string | null {
     if (q.hint === "annualConfession" && settings.lastConfession && daysBetween(settings.lastConfession) > 365) {
@@ -197,6 +213,8 @@
       <button class="icon-btn" onclick={() => (sectionsOpen = true)} aria-label="Jump to a section">
         <Icon name="list" />
       </button>
+    {:else if draft.step === "list"}
+      <span class="spacer list-title">Examination</span>
     {:else}
       <span class="spacer"></span>
     {/if}
@@ -323,6 +341,42 @@
       {/if}
     </div>
     <p class="keys small muted">Keyboard: Y / N to answer · ← back · Enter next</p>
+  {:else if draft.step === "list"}
+    <section class="card stack list-intro">
+      <details class="opening">
+        <summary>Begin with prayer: {opening.title}</summary>
+        <p class="muted small">{opening.source}</p>
+        <p class="prayer-text">{opening.text}</p>
+      </details>
+      <div class="row">
+        <p class="spacer small">
+          {#if settings.firstConfession}
+            First confession: examine your whole life.
+          {:else if settings.lastConfession}
+            Since your last confession, <strong>{agoText(settings.lastConfession)}</strong>.
+          {:else}
+            <span class="muted">Last confession date not set.</span>
+          {/if}
+        </p>
+        <button class="btn ghost compact" onclick={() => (editingLast = true)}>
+          <Icon name="calendar" /> {settings.lastConfession || settings.firstConfession ? "Change" : "Set"}
+        </button>
+      </div>
+      <div class="row">
+        <p class="spacer small">
+          Showing questions for: <strong>{stateLabels.length ? `everyone, ${stateLabels.join(", ")}` : "everyone"}</strong>
+        </p>
+        <button class="btn ghost compact" onclick={() => (editingStates = true)}>Change</button>
+      </div>
+      <p class="muted small">Tick anything you have done, then set how many times.</p>
+    </section>
+
+    <QuestionList {items} bind:answers={draft.answers} onhelp={(item) => (help = item)} />
+
+    <div class="list-footer">
+      <span class="small muted">{yesItems.length} marked</span>
+      <button class="btn spacer" onclick={() => setStep("contrition")}>Continue <Icon name="chevron" /></button>
+    </div>
   {:else if draft.step === "review"}
     <section class="stack" in:fly={{ y: 12, duration: 200 }}>
       <div>
@@ -394,7 +448,7 @@
     </section>
     <p class="muted small center">This prayer will also be in your confession guide.</p>
     <div class="row">
-      <button class="btn secondary" onclick={() => setStep("review")}><Icon name="back" /></button>
+      <button class="btn secondary" onclick={() => setStep(reviewStep)} aria-label="Back"><Icon name="back" /></button>
       <button class="btn spacer big-btn" onclick={finish}>Amen — prepare my confession guide</button>
     </div>
   {/if}
@@ -413,6 +467,28 @@
       await app.saveSettings(s);
     }}
   />
+{/if}
+
+{#if editingStates}
+  <Sheet title="Your state in life" onclose={saveStates}>
+    <p class="muted small">Questions that don't apply to you are hidden.</p>
+    {#each LIFE_STATES as s}
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={draft.lifeStates.includes(s.id)}
+          onchange={(e) => toggleState(s.id, e.currentTarget.checked)}
+        />
+        <span>
+          {s.label}
+          <span class="muted small block">{s.hint}</span>
+        </span>
+      </label>
+    {/each}
+    {#snippet footer()}
+      <button class="btn" onclick={saveStates}>Done</button>
+    {/snippet}
+  </Sheet>
 {/if}
 
 {#if sectionsOpen}
@@ -475,6 +551,38 @@
     background: var(--accent);
     border-radius: 3px;
     transition: width 0.25s;
+  }
+  .list-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+  .list-intro {
+    gap: 8px;
+  }
+  .opening summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .opening .prayer-text {
+    margin-top: 8px;
+  }
+  .compact {
+    min-height: 36px;
+    font-size: 0.9rem;
+  }
+  .list-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 -16px -24px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--border);
   }
   .prayer {
     display: flex;

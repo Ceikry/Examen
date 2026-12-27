@@ -4,6 +4,7 @@ A Catholic examination of conscience and confession guide, built with Tauri 2 (R
 
 - Opens each examination with a randomly chosen traditional prayer to the Holy Spirit / before confession.
 - Walks through ~130 questions (Ten Commandments, Precepts of the Church, the Church's laws on marriage) one at a time. Questions for married people, parents, students, people living with their parents, and employers appear only if they apply.
+- Two ways to examine: **guided** (one question at a time, opening with prayer) or **from a list** (every question grouped by section, with search; tick only what applies).
 - **Yes / No** for each question. **Yes** asks how many times (with an "about" option for estimates) and takes an optional note.
 - The **?** next to each question shows whether it is grave matter, can be grave, or is ordinarily venial, why, and the Catechism (CCC), Scripture, Canon Law, and magisterial citations.
 - Ends with a random Act of Contrition, then generates a step-by-step confession script. The script uses the time since your last confession ("It has been 14 months since my last confession"), lists sins of grave matter first, and adds guidance where a sin needs it (for example, a concealed sin or a Church penalty).

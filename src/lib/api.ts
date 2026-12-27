@@ -42,13 +42,17 @@ export interface Answer {
   note: string;
 }
 
+export type ExamMode = "guided" | "list";
+
 /** An examination in progress. Stored opaquely by the backend. */
 export interface Draft {
   id: string;
   createdAt: string;
   openingPrayer: string;
   lifeStates: LifeState[];
-  step: "prayer" | "profile" | "questions" | "review" | "contrition";
+  /** "guided" asks one question at a time; "list" shows every question at once. */
+  mode?: ExamMode;
+  step: "prayer" | "profile" | "questions" | "review" | "list" | "contrition";
   index: number;
   answers: Record<string, Answer>;
   actOfContrition: string;
