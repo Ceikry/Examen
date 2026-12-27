@@ -1,5 +1,6 @@
 <script lang="ts">
   import { GRAVITY_INFO, MORTAL_SIN_NOTE, type Gravity } from "../lib/questions";
+  import DoubtNote from "./DoubtNote.svelte";
   import GravityBadge from "./GravityBadge.svelte";
   import Sheet from "./Sheet.svelte";
 
@@ -22,6 +23,7 @@
   {/each}
   <p class="small">{MORTAL_SIN_NOTE.text}</p>
   <p class="small muted">{MORTAL_SIN_NOTE.ccc.map((c) => `CCC ${c}`).join(" · ")} · {MORTAL_SIN_NOTE.bible.join(" · ")}</p>
+  <DoubtNote />
   <p class="small">
     Tap the <strong>?</strong> beside any question to see its Catechism, Scripture, and Canon Law references.
   </p>

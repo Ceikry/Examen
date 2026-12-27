@@ -1421,3 +1421,26 @@ export const MORTAL_SIN_NOTE = {
   ccc: ["1857–1860", "1862–1863", "1456–1458"],
   bible: ["1 John 5:16–17"],
 };
+
+/** Guidance for when someone is unsure whether a sin was mortal. */
+export const DOUBT_NOTE: { title: string; paragraphs: { text: string; cites: string[] }[] } = {
+  title: "Not sure whether it was mortal?",
+  paragraphs: [
+    {
+      text: "Mortal sin is never committed by accident. All three conditions must truly be met: grave matter, full knowledge that the act was gravely wrong, and full, deliberate consent. If you did not know at the time that it was seriously wrong, or your consent was not complete (because you were half-asleep, startled, pressured, or acting from strong habit or fear), it was not a mortal sin.",
+      cites: ["CCC 1857", "CCC 1859–1860", "CCC 1735"],
+    },
+    {
+      text: "If, after an honest examination, you are genuinely unsure whether you fully consented, and you sincerely try to avoid sin, you may take it that you did not sin mortally. St. Alphonsus Liguori, Doctor of the Church and patron of moral theologians, teaches that such a soul is not bound to confess it as mortal, because “mortal sin is so horrible a monster, that it is impossible for him who fears God to admit it into the soul without his knowledge.”",
+      cites: ["St. Alphonsus Liguori, Sermons for Sundays, XLVII: On Bad Thoughts"],
+    },
+    {
+      text: "That is why the Church's obligations to confess before receiving Communion, and to confess by kind and number, apply to the mortal sins you are conscious of after a careful examination. You may still mention a doubtful sin, saying plainly that you are unsure; the priest will help you.",
+      cites: ["CCC 1385", "CCC 1456–1457", "CIC can. 916", "Council of Trent, Session XIV, ch. 5"],
+    },
+    {
+      text: "Two cautions. Doubt is not a loophole: choosing to do something while suspecting it may be gravely wrong, without first resolving the doubt, is itself a sin. And if doubts like these trouble you often, you may be struggling with scrupulosity. Tell your confessor and follow his guidance; St. Ignatius of Loyola, who suffered from scruples himself, wrote practical rules for it.",
+      cites: ["Romans 14:23", "St. Ignatius of Loyola, Spiritual Exercises 345–351"],
+    },
+  ],
+};

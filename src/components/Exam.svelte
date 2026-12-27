@@ -6,6 +6,7 @@
   import { LIFE_STATES, SECTIONS, questionsFor, type Gravity, type Question } from "../lib/questions";
   import { sinSentence } from "../lib/script";
   import { app } from "../lib/state.svelte";
+  import DoubtNote from "./DoubtNote.svelte";
   import GravityBadge from "./GravityBadge.svelte";
   import HelpSheet from "./HelpSheet.svelte";
   import Icon from "./Icon.svelte";
@@ -436,6 +437,9 @@
           {/if}
         {/each}
         <p class="muted small">Tap a sin to change your answer.</p>
+        {#if yesItems.some((i) => i.question.gravity !== "venial")}
+          <div class="card"><DoubtNote /></div>
+        {/if}
       {/if}
     </section>
     <div class="row">

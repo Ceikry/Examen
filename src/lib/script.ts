@@ -99,6 +99,12 @@ export function buildScript(exam: Examination): ScriptStep[] {
         text: "Sins of grave matter are listed first. Every mortal sin you are aware of must be confessed by kind and number, as best you can recall; an honest estimate is enough.",
       });
     }
+    if (items.some((i) => i.gravity !== "venial")) {
+      confess.push({
+        kind: "do",
+        text: "If you are genuinely unsure whether one of these was a mortal sin (for example, whether you fully consented), you may simply say so: “I'm not sure whether I fully consented.” A sin you honestly doubt was mortal need not be confessed as mortal; the priest will help you.",
+      });
+    }
   } else {
     confess.push({
       kind: "say",

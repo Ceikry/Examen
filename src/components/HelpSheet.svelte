@@ -1,5 +1,6 @@
 <script lang="ts">
   import { GRAVITY_INFO, MORTAL_SIN_NOTE, type Question, type Section } from "../lib/questions";
+  import DoubtNote from "./DoubtNote.svelte";
   import GravityBadge from "./GravityBadge.svelte";
   import Sheet from "./Sheet.svelte";
 
@@ -46,6 +47,9 @@
       {MORTAL_SIN_NOTE.ccc.map((c) => `CCC ${c}`).join(" · ")} · {MORTAL_SIN_NOTE.bible.join(" · ")}
     </p>
   </details>
+  {#if question.gravity !== "venial"}
+    <DoubtNote />
+  {/if}
 </Sheet>
 
 <style>
@@ -95,7 +99,8 @@
     margin: 0;
     font-family: var(--serif);
   }
-  details {
+  details,
+  :global(.doubt) {
     border-top: 1px solid var(--border);
     padding-top: 12px;
   }
