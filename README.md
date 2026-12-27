@@ -58,3 +58,12 @@ npm run tauri android dev                 # run on a device/emulator
 
 npm run tauri ios init && npm run tauri ios build   # macOS + Xcode only
 ```
+
+### Icons
+
+`app-icon/icon.svg` is the source icon. After changing it, regenerate every platform's icons, then the Android adaptive icon layers (cross on a solid background, plus a themed/monochrome layer):
+
+```bash
+npx tauri icon app-icon/icon.svg --ios-color "#2d2048"
+app-icon/android-adaptive.sh          # needs Inkscape
+```

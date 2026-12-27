@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Monochrome (themed) icon layer: the cross from icon.svg, scaled to sit inside
+       Android's 66dp safe zone. The background is the solid ic_launcher_background color. -->
+  <circle cx="54" cy="46.86" r="21" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.51"/>
+  <rect x="49.8" y="25" width="8.41" height="58" rx="1.85" fill="#ffffff"/>
+  <rect x="35.51" y="40.13" width="36.99" height="8.41" rx="1.85" fill="#ffffff"/>
+</svg>
