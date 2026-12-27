@@ -1,38 +1,5 @@
-# Dependencies
-node_modules/
-
-# Rust build artifacts
-src-tauri/target/
-
-# Android build artifacts
-src-tauri/gen/android/.gradle/
-src-tauri/gen/android/app/build/
-src-tauri/gen/android/build/
-src-tauri/gen/android/local.properties
-
-# Signing keys
-*.keystore
-*.jks
-
-# Real credentials (use placeholder)
-google-credentials.json
-src/google-credentials.json
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Temp files
-*.tmp
-*.bak
-
-# Signed APKs (build output)
-examen-*.apk
-*.idsig
-
-# Real credentials backup
-*.real
+node_modules
+dist
+src-tauri/target
+src-tauri/gen/schemas
+.claude

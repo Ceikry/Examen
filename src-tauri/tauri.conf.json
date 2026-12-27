@@ -1,31 +1,36 @@
 {
-  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "$schema": "https://schema.tauri.app/config/2",
   "productName": "Examen",
-  "version": "1.0.0",
-  "identifier": "com.examinationofconscience.app",
+  "version": "2.0.0",
+  "identifier": "com.ceikry.examen",
   "build": {
-    "frontendDist": "../src"
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
   },
   "app": {
-    "withGlobalTauri": true,
     "windows": [
       {
         "title": "Examen",
-        "width": 1100,
-        "height": 800,
-        "minWidth": 800,
-        "minHeight": 600,
-        "resizable": true,
-        "fullscreen": false
+        "width": 720,
+        "height": 860,
+        "minWidth": 360,
+        "minHeight": 520
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://accounts.google.com https://cdn.jsdelivr.net"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost",
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
     }
   },
   "bundle": {
     "active": true,
     "targets": "all",
+    "category": "Lifestyle",
+    "shortDescription": "Examination of conscience and confession guide",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

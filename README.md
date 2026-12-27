@@ -1,102 +1,59 @@
 # Examen
 
-A Catholic examination of conscience app for desktop and Android. Built with [Tauri v2](https://tauri.app/).
+A Catholic examination of conscience and confession guide, built with Tauri 2 (Rust) and Svelte 5.
 
-Examen guides you through a traditional examination of conscience, helps you track sins, and generates a confession script with the full Rite of Reconciliation.
+- Opens each examination with a randomly chosen traditional prayer to the Holy Spirit / before confession.
+- Walks through ~130 questions (Ten Commandments, Precepts of the Church, the Church's laws on marriage) one at a time. Questions for married people, parents, students, people living with their parents, and employers appear only if they apply.
+- **Yes / No** for each question. **Yes** asks how many times (with an "about" option for estimates) and takes an optional note.
+- The **?** next to each question shows whether it is grave matter, can be grave, or is ordinarily venial, why, and the Catechism (CCC), Scripture, Canon Law, and magisterial citations.
+- Ends with a random Act of Contrition, then generates a step-by-step confession script. The script uses the time since your last confession ("It has been 14 months since my last confession"), lists sins of grave matter first, and adds guidance where a sin needs it (for example, a concealed sin or a Church penalty).
+- Scripts are kept in the app until you delete them, one at a time or all confessed ones at once. **Save a copy** exports a `.txt`:
+  - **Desktop:** a native Save dialog, starting in Documents.
+  - **Android:** straight into the public **Downloads** folder.
+  - **iOS:** the app's Documents folder, shown in the Files app under *On My iPhone › Examen*.
+- Tracks your last confession date. **I've made this confession** updates it.
+- Unfinished examinations are saved as you go and can be resumed.
 
-## Features
+Everything is stored locally in `examen.json` in the app's data directory (e.g. `~/.local/share/com.ceikry.examen/` on Linux). Nothing is sent over the network.
 
-- **Guided Examen Flow** — Begin with a traditional pre-examination prayer (randomly selected from a library), then walk through each sin as a yes/no question. Counts accumulate across multiple examinations.
-- **87 sins** organized by the **Ten Commandments**, each tagged as mortal or venial
-- **Scripture & Catechism references** — Every sin includes inline citations from the Douay-Rheims Bible and/or the Catechism of the Catholic Church, pre-fetched and bundled for instant offline access
-- **Confession script generator** — Produces the full Rite of Reconciliation dialogue including a randomly selected Act of Contrition from a library of traditional prayers
-- **Track instances** with counts and optional comments
-- **Mark sins as confessed** individually or in bulk
-- **Google Drive sync** (optional) — Sign in with Google to sync data across devices. Data is cached in-memory for instant response and synced in the background.
-- **Offline-first** — All data persists locally. Google Drive is a background sync layer, not a dependency.
-- **Cross-platform** — Windows, Android (macOS/Linux/iOS possible with Tauri v2)
+## Sources
 
-## Downloads
+Questions are merged and de-duplicated from three documents: *An Examination of Conscience for Adults*, *Examination of Conscience* (Ascension), and *A Detailed Catholic Examination of Conscience* (2nd ed.). Gravity labels and citations were checked against the Catechism of the Catholic Church, the 1983 Code of Canon Law (with the 2021 revision of Book VI), and Scripture (RSV-CE numbering, with NABRE numbering noted where it differs).
 
-### Windows
-- [**Examen_1.0.0_x64-setup.exe**](https://github.com/Ceikry/Examen/releases/latest/download/Examen_1.0.0_x64-setup.exe) — NSIS installer (3.8 MB)
-- [**Examen_1.0.0_x64_en-US.msi**](https://github.com/Ceikry/Examen/releases/latest/download/Examen_1.0.0_x64_en-US.msi) — MSI installer (5.5 MB)
-- [**examination-of-conscience.exe**](https://github.com/Ceikry/Examen/releases/latest/download/examination-of-conscience.exe) — Portable executable (16 MB, no install needed)
+## Project layout
 
-### Android
-- [**examen-release.apk**](https://github.com/Ceikry/Examen/releases/latest/download/examen-release.apk) — Universal APK (18 MB, sideload)
+```
+src/lib/questions.ts   question bank: text, confession wording, gravity, citations
+src/lib/prayers.ts     opening prayers, acts of contrition, thanksgiving
+src/lib/script.ts      confession script builder and .txt export
+src/lib/api.ts         calls into Rust (falls back to localStorage in a plain browser)
+src/components/        Svelte UI
+src-tauri/src/store.rs JSON persistence
+src-tauri/src/export.rs  save dialog (desktop) / Downloads (Android) / Documents (iOS)
+src-tauri/gen/android/app/src/main/java/com/ceikry/examen/DownloadsPlugin.kt
+                       MediaStore writer for Android Downloads
+src-tauri/Info.ios.plist  exposes the Documents folder to the iOS Files app
+```
 
-## Screenshots
-
-*Coming soon*
-
-## Google Drive Setup (Optional)
-
-To enable cross-device sync:
-
-1. Go to the [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a project and enable the **Google Drive API**
-3. Create **OAuth 2.0 credentials** (Desktop application type)
-4. Configure the OAuth consent screen with `drive.file` and `userinfo.email` scopes
-5. Copy your `client_id` and `client_secret` into `google-credentials.json` and `src/google-credentials.json`
-
-## Building from Source
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18+)
-- [Rust](https://rustup.rs/) (stable toolchain)
-- [Tauri CLI](https://tauri.app/): `npm install -g @tauri-apps/cli@^2`
-
-### Desktop
+## Develop
 
 ```bash
 npm install
-npx tauri build
+npm run tauri dev        # desktop app with hot reload
+npm run dev              # UI only, in a browser (uses localStorage)
+npm run check            # Svelte/TypeScript checks
+cd src-tauri && cargo test
 ```
 
-Outputs are in `src-tauri/target/release/` and `src-tauri/target/release/bundle/`.
-
-### Android
-
-Additional prerequisites:
-- Android SDK with NDK r25+
-- Java 17+
-- Set `ANDROID_HOME`, `NDK_HOME`, `JAVA_HOME`
-- Add Android Rust targets: `rustup target add aarch64-linux-android`
+## Build
 
 ```bash
-npx tauri android init
-npx tauri android build
+npm run tauri build                       # desktop installers (deb/rpm/AppImage, msi, dmg)
+
+export ANDROID_HOME=$HOME/Android/Sdk
+export NDK_HOME=$ANDROID_HOME/ndk/<version>
+npm run tauri android build -- --apk      # release APK/AAB (needs signing config)
+npm run tauri android dev                 # run on a device/emulator
+
+npm run tauri ios init && npm run tauri ios build   # macOS + Xcode only
 ```
-
-### Updating References
-
-To re-fetch all Scripture and Catechism references:
-
-```bash
-node fetch-references.js
-```
-
-This pre-fetches 127 references (Douay-Rheims Bible via jsDelivr CDN, CCC via scborromeo.org) into `src/references.json`.
-
-## Architecture
-
-```
-src/                    # Frontend (HTML/CSS/JS)
-  index.html            # Main UI
-  main.js               # App logic, sin database, examen flow, Google auth
-  styles.css            # Parchment theme, responsive layout
-  references.json       # Pre-fetched CCC & Scripture texts
-  google-credentials.json
-src-tauri/              # Tauri backend (Rust)
-  src/lib.rs            # OAuth listener, CCC fetcher, URL opener
-  Cargo.toml
-  tauri.conf.json
-  capabilities/
-  icons/
-```
-
-## License
-
-MIT

@@ -1,21 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capabilities",
+  "description": "Capabilities for the main window",
   "windows": ["main"],
-  "permissions": [
-    "core:default",
-    "store:default",
-    "shell:allow-open",
-    {
-      "identifier": "http:default",
-      "allow": [
-        { "url": "https://bible-api.com/*" },
-        { "url": "http://www.scborromeo.org/*" },
-        { "url": "https://oauth2.googleapis.com/*" },
-        { "url": "https://www.googleapis.com/*" },
-        { "url": "https://accounts.google.com/*" }
-      ]
-    }
-  ]
+  "permissions": ["core:default"]
 }
