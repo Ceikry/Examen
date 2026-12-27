@@ -18,6 +18,8 @@ pub struct Settings {
     pub life_states: Vec<String>,
     /// Whether the user has reviewed their states of life at least once.
     pub profile_set: bool,
+    /// Text size multiplier chosen in the app (None = 1.0).
+    pub text_scale: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

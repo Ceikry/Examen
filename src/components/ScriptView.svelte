@@ -7,6 +7,7 @@
   import GravityBadge from "./GravityBadge.svelte";
   import Icon from "./Icon.svelte";
   import Sheet from "./Sheet.svelte";
+  import TextSizeSheet from "./TextSizeSheet.svelte";
 
   let { id }: { id: string } = $props();
 
@@ -19,6 +20,7 @@
   let recordDate = $state(todayISO());
   let confirmDelete = $state(false);
   let offerDelete = $state(false);
+  let textSize = $state(false);
 
   async function save() {
     if (!exam) return;
@@ -54,6 +56,7 @@
   <div class="topbar">
     <button class="icon-btn" onclick={() => app.go({ name: "home" })} aria-label="Back"><Icon name="back" /></button>
     <span class="spacer"></span>
+    <button class="icon-btn aa" onclick={() => (textSize = true)} aria-label="Text size" title="Text size">Aa</button>
     {#if exam}
       <button class="icon-btn" onclick={() => (confirmDelete = true)} aria-label="Delete examination">
         <Icon name="trash" />
@@ -124,6 +127,10 @@
     </p>
   {/if}
 </main>
+
+{#if textSize}
+  <TextSizeSheet onclose={() => (textSize = false)} />
+{/if}
 
 {#if recording}
   <Sheet title="Record your confession" onclose={() => (recording = false)}>

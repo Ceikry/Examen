@@ -6,9 +6,11 @@
   import Icon from "./Icon.svelte";
   import LastConfessionSheet from "./LastConfessionSheet.svelte";
   import Sheet from "./Sheet.svelte";
+  import TextSizeSheet from "./TextSizeSheet.svelte";
 
   let editing = $state(false);
   let about = $state(false);
+  let textSize = $state(false);
   let confirmDelete = $state<{ ids: string[]; label: string } | null>(null);
   let confirmDiscard = $state(false);
 
@@ -159,7 +161,10 @@
 
   <footer class="foot">
     <p class="muted small">Everything you enter stays on this device.</p>
-    <button class="btn ghost small" onclick={() => (about = true)}><Icon name="info" /> About &amp; sources</button>
+    <div class="row">
+      <button class="btn ghost small" onclick={() => (textSize = true)}><span class="aa-label">Aa</span> Text size</button>
+      <button class="btn ghost small" onclick={() => (about = true)}><Icon name="info" /> About &amp; sources</button>
+    </div>
   </footer>
 </main>
 
@@ -176,6 +181,10 @@
 
 {#if about}
   <AboutSheet onclose={() => (about = false)} />
+{/if}
+
+{#if textSize}
+  <TextSizeSheet onclose={() => (textSize = false)} />
 {/if}
 
 {#if confirmDelete}
@@ -323,6 +332,10 @@
   .status :global(svg) {
     width: 14px;
     height: 14px;
+  }
+  .aa-label {
+    font-family: var(--serif);
+    font-weight: 700;
   }
   .foot {
     margin-top: auto;

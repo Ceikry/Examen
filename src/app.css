@@ -26,16 +26,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15121b;
-    --surface: #1e1a26;
-    --surface-2: #282233;
-    --text: #ece7f3;
-    --muted: #a59db3;
-    --border: #352e42;
-    --accent: #b79cf0;
-    --accent-hover: #c9b4f5;
+    --bg: #1a1721;
+    --surface: #221e2b;
+    --surface-2: #2b2636;
+    --text: #d9d3e2;
+    --muted: #a29bae;
+    --border: #383145;
+    --accent: #ad95e0;
+    --accent-hover: #bba7e8;
     --accent-contrast: #1a1422;
-    --accent-soft: #2d2442;
+    --accent-soft: #2f2741;
     --gold: #e0b75e;
     --grave: #f29489;
     --grave-soft: #3b201e;
@@ -62,7 +62,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -222,6 +222,12 @@ textarea {
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+}
+
+.icon-btn.aa {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .icon-btn:hover {

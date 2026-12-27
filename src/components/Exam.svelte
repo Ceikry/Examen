@@ -12,6 +12,7 @@
   import LastConfessionSheet from "./LastConfessionSheet.svelte";
   import QuestionList from "./QuestionList.svelte";
   import Sheet from "./Sheet.svelte";
+  import TextSizeSheet from "./TextSizeSheet.svelte";
 
   let { mode: startMode = "guided" }: { mode?: ExamMode } = $props();
 
@@ -35,6 +36,7 @@
   let sectionsOpen = $state(false);
   let editingLast = $state(false);
   let editingStates = $state(false);
+  let textSize = $state(false);
   let direction = $state(1);
 
   const settings = $derived(app.data.settings);
@@ -183,7 +185,7 @@
   }
 
   function onKey(e: KeyboardEvent) {
-    if (draft.step !== "questions" || help || sectionsOpen) return;
+    if (draft.step !== "questions" || help || sectionsOpen || textSize) return;
     const t = e.target instanceof Element ? e.target : null;
     if (e.ctrlKey || e.metaKey || e.altKey || t?.closest("input, textarea")) return;
     if (e.key === "y" || e.key === "Y") answerYes();
@@ -218,6 +220,7 @@
     {:else}
       <span class="spacer"></span>
     {/if}
+    <button class="icon-btn aa" onclick={() => (textSize = true)} aria-label="Text size" title="Text size">Aa</button>
   </div>
 
   {#if draft.step === "prayer"}
@@ -467,6 +470,10 @@
       await app.saveSettings(s);
     }}
   />
+{/if}
+
+{#if textSize}
+  <TextSizeSheet onclose={() => (textSize = false)} />
 {/if}
 
 {#if editingStates}

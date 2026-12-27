@@ -10,6 +10,8 @@ export interface Settings {
   firstConfession: boolean;
   lifeStates: LifeState[];
   profileSet: boolean;
+  /** Text size multiplier chosen in the app (null = 1). */
+  textScale?: number | null;
 }
 
 export interface ExamItem {

@@ -8,6 +8,10 @@
 
   app.load();
 
+  $effect(() => {
+    document.documentElement.style.fontSize = `${(app.data.settings.textScale ?? 1) * 100}%`;
+  });
+
   // Android back button: close a sheet, else step back within the view, else
   // return home. On the home screen the default (leave the app) applies.
   $effect(() => {

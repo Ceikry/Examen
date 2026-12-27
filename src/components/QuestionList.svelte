@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import type { Answer } from "../lib/api";
   import { SECTIONS, type Question, type Section } from "../lib/questions";
   import Icon from "./Icon.svelte";
@@ -12,7 +13,17 @@
   }: { items: Item[]; answers: Record<string, Answer>; onhelp: (item: Item) => void } = $props();
 
   let query = $state("");
-  let collapsed = $state<Record<string, boolean>>({});
+  // One section open at a time keeps the screen calm; all start closed.
+  let openId = $state<string | null>(null);
+  const heads: Record<string, HTMLElement> = {};
+
+  async function toggleSection(id: string) {
+    openId = openId === id ? null : id;
+    if (openId) {
+      await tick();
+      heads[id]?.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
 
   const searching = $derived(query.trim().length > 0);
   const groups = $derived.by(() => {
@@ -45,14 +56,9 @@
 
 {#each groups as { section, items: list } (section.id)}
   {const marked = $derived(list.filter((i) => answers[i.question.id]?.yes).length)}
-  {const open = $derived(searching || !collapsed[section.id])}
-  <section class="card group">
-    <button
-      class="head"
-      aria-expanded={open}
-      onclick={() => (collapsed[section.id] = !collapsed[section.id])}
-      disabled={searching}
-    >
+  {const open = $derived(searching || openId === section.id)}
+  <section class="card group" bind:this={heads[section.id]}>
+    <button class="head" aria-expanded={open} onclick={() => toggleSection(section.id)} disabled={searching}>
       <span class="spacer">
         <span class="title">{section.title}</span>
         <span class="commandment">{section.commandment}</span>
@@ -129,6 +135,7 @@
   .group {
     padding: 0;
     overflow: hidden;
+    scroll-margin-top: 72px;
   }
   .head {
     width: 100%;
@@ -181,15 +188,14 @@
   ul {
     list-style: none;
     margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
+    padding: 0 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   li {
-    border-bottom: 1px solid var(--border);
-    padding: 4px 4px 4px 8px;
-  }
-  li:last-child {
-    border-bottom: none;
+    padding: 4px 2px 4px 6px;
+    border-radius: 12px;
   }
   li.selected {
     background: var(--accent-soft);
@@ -236,14 +242,23 @@
     stroke-width: 3;
   }
   .text {
-    font-family: var(--serif);
-    font-size: 1.04rem;
-    line-height: 1.4;
+    font-size: 1rem;
+    line-height: 1.6;
   }
   .help {
-    color: var(--accent);
+    color: var(--muted);
+    opacity: 0.6;
     width: 40px;
     height: 40px;
+  }
+  .help:hover,
+  .help:focus-visible {
+    opacity: 1;
+    color: var(--accent);
+  }
+  .help :global(svg) {
+    width: 18px;
+    height: 18px;
   }
   .details {
     display: flex;

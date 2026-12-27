@@ -1,6 +1,7 @@
 package com.ceikry.examen
 
 import android.os.Bundle
+import android.webkit.WebView
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -18,5 +19,10 @@ class MainActivity : TauriActivity() {
       view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
       WindowInsetsCompat.CONSUMED
     }
+  }
+
+  // Android WebView ignores the system font size by default; follow it.
+  override fun onWebViewCreate(webView: WebView) {
+    webView.settings.textZoom = Math.round(resources.configuration.fontScale * 100)
   }
 }
