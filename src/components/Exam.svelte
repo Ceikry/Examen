@@ -1,10 +1,10 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
   import { newId, type Answer, type Draft, type ExamMode, type Examination } from "../lib/api";
-  import { agoText, daysBetween, formatDate } from "../lib/dates";
+  import { agoText, daysBetween, formatDate, toISODate } from "../lib/dates";
   import { ACTS_OF_CONTRITION, OPENING_PRAYERS, prayerById, randomPrayer } from "../lib/prayers";
   import { LIFE_STATES, SECTIONS, questionsFor, type Gravity, type Question } from "../lib/questions";
-  import { sinSentence } from "../lib/script";
+  import { mergeItems, sinSentence } from "../lib/script";
   import { app } from "../lib/state.svelte";
   import DoubtNote from "./DoubtNote.svelte";
   import GravityBadge from "./GravityBadge.svelte";
@@ -43,6 +43,7 @@
   const settings = $derived(app.data.settings);
   const mode = $derived<ExamMode>(draft.mode ?? "guided");
   const reviewStep = $derived<Draft["step"]>(mode === "list" ? "list" : "review");
+  const addingTo = $derived(app.data.examinations.find((e) => !e.confessedAt));
   const items = $derived(questionsFor(draft.lifeStates));
   const current = $derived(items[Math.min(draft.index, items.length - 1)]);
   const answer = $derived<Answer | undefined>(current && draft.answers[current.question.id]);
@@ -180,9 +181,16 @@
       }),
       confessedAt: null,
     };
-    await app.saveExamination(exam);
+    // Fold into the unconfessed examination, if there is one, so a single
+    // guide covers everything at the next confession.
+    const open = app.data.examinations.find((e) => !e.confessedAt && e.id !== exam.id);
+    const saved = open
+      ? { ...$state.snapshot(open), completedAt: exam.completedAt, items: mergeItems(open.items, exam.items) }
+      : exam;
+    await app.saveExamination(saved);
     await app.saveDraft(null);
-    app.go({ name: "script", id: exam.id });
+    app.go({ name: "script", id: saved.id });
+    if (open) app.notify(`Added to your confession guide from ${formatDate(toISODate(new Date(open.createdAt)))}.`);
   }
 
   function onKey(e: KeyboardEvent) {
@@ -453,10 +461,18 @@
       <p class="muted small">{contrition.source}</p>
       <p class="prayer-text">{contrition.text}</p>
     </section>
-    <p class="muted small center">This prayer will also be in your confession guide.</p>
+    <p class="muted small center">
+      {#if addingTo}
+        Your answers will be added to your unconfessed guide from {formatDate(toISODate(new Date(addingTo.createdAt)))}.
+      {:else}
+        This prayer will also be in your confession guide.
+      {/if}
+    </p>
     <div class="row">
       <button class="btn secondary" onclick={() => setStep(reviewStep)} aria-label="Back"><Icon name="back" /></button>
-      <button class="btn spacer big-btn" onclick={finish}>Amen — prepare my confession guide</button>
+      <button class="btn spacer big-btn" onclick={finish}>
+        {addingTo ? "Amen — add to my confession guide" : "Amen — prepare my confession guide"}
+      </button>
     </div>
   {/if}
 </main>

@@ -220,3 +220,24 @@ export function scriptFileName(exam: Examination): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `Confession guide ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}${pad(d.getMinutes())}`;
 }
+
+/**
+ * Adds a new examination's sins to an existing unconfessed one, so a single
+ * guide covers everything since the last confession. Repeated sins have
+ * their counts added together.
+ */
+export function mergeItems(existing: ExamItem[], added: ExamItem[]): ExamItem[] {
+  const merged = existing.map((i) => ({ ...i }));
+  for (const item of added) {
+    const same = merged.find((i) => i.questionId === item.questionId);
+    if (!same) {
+      merged.push({ ...item });
+      continue;
+    }
+    same.count += item.count;
+    same.approximate ||= item.approximate;
+    const notes = [same.note, item.note].filter((n): n is string => !!n?.trim());
+    same.note = [...new Set(notes)].join("; ") || null;
+  }
+  return merged;
+}

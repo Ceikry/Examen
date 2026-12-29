@@ -16,12 +16,19 @@
   // One section open at a time keeps the screen calm; all start closed.
   let openId = $state<string | null>(null);
   const heads: Record<string, HTMLElement> = {};
+  let searchBar: HTMLDivElement;
 
   async function toggleSection(id: string) {
     openId = openId === id ? null : id;
     if (openId) {
       await tick();
-      heads[id]?.scrollIntoView({ block: "start", behavior: "smooth" });
+      // Scroll the opened section to just below the sticky search bar.
+      // (Android WebView ignores scroll-margin with scrollIntoView.)
+      const el = heads[id];
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - searchBar.offsetHeight - 8;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
     }
   }
 
@@ -46,7 +53,7 @@
   }
 </script>
 
-<div class="search">
+<div class="search" bind:this={searchBar}>
   <input class="input" type="search" placeholder="Search questions" aria-label="Search questions" bind:value={query} />
 </div>
 
@@ -135,7 +142,6 @@
   .group {
     padding: 0;
     overflow: hidden;
-    scroll-margin-top: 72px;
   }
   .head {
     width: 100%;
